@@ -17,6 +17,7 @@ function isGenerateRequestBody(value: unknown): value is GenerateRequestBody {
   return typeof maybePrompt === "string";
 }
 
+// Scope: ai:generate
 export async function POST(request: Request) {
   const { userId } = await auth();
 
