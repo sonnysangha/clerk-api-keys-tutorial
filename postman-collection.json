@@ -1,0 +1,189 @@
+{
+  "info": {
+    "name": "AI SaaS Platform API",
+    "description": "API collection for the AI SaaS Platform. All endpoints require Clerk authentication.\n\n**Auth setup:**\n- `/api/ai/*` endpoints accept API keys (Bearer token via Authorization header)\n- `/api/chat` endpoint requires a session cookie\n\nSet the `baseUrl` variable to your local or deployed URL.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "<your-clerk-api-key>",
+      "type": "string"
+    },
+    {
+      "key": "historyId",
+      "value": "gen_9f3d1b",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "AI",
+      "description": "AI generation endpoints. Protected by Clerk API key auth.",
+      "item": [
+        {
+          "name": "Generate AI Completion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Explain quantum computing in one paragraph.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/generate",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "generate"
+              ]
+            },
+            "description": "Send a prompt to GPT-4.1-mini and receive an AI-generated response.\n\nScope: ai:generate\n\nRequest body:\n- prompt (string, required)\n\nResponse:\n- result (string) — AI-generated text\n- user (string) — Authenticated user ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Usage Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/usage",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "usage"
+              ]
+            },
+            "description": "Retrieve AI usage statistics for the authenticated user.\n\nScope: ai:read\n\nResponse:\n- totalGenerations (number)\n- tokensUsed (number)\n- plan (string)\n- period (string)\n- averageLatencyMs (number)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Generation History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/history",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "history"
+              ]
+            },
+            "description": "Retrieve the list of past AI generations.\n\nScope: ai:read\n\nResponse:\n- history (array of { id, prompt, result, createdAt })"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete History Entry",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/history/{{historyId}}",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "history",
+                "{{historyId}}"
+              ]
+            },
+            "description": "Delete a specific generation history entry by ID.\n\nScope: ai:delete\n\nPath parameter:\n- id (string, required)\n\nResponse:\n- deleted (boolean)\n- id (string)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Chat",
+      "description": "Dashboard chat endpoint. Protected by Clerk session auth (cookie-based).",
+      "item": [
+        {
+          "name": "Send Chat Message",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "__session=<your-clerk-session-token>",
+                "description": "Clerk session cookie from browser DevTools"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Explain quantum computing in simple terms.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/chat",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "chat"
+              ]
+            },
+            "description": "Send a prompt to the dashboard chat (simulated response).\n\nUses session auth (not API keys). Pass a valid Clerk __session cookie.\n\nRequest body:\n- prompt (string, required)\n\nResponse:\n- result (string)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

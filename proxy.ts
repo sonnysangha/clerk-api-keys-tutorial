@@ -1,13 +1,14 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
-const isProtectedRoute = createRouteMatcher([
-  "/dashboard(.*)",
-  "/api/ai/generate",
-]);
+const isProtectedRoute = createRouteMatcher(["/dashboard(.*)"]);
+const isApiKeyAccessible = createRouteMatcher(["/api/ai(.*)"]);
 
 export default clerkMiddleware(async (auth, req) => {
   if (isProtectedRoute(req)) {
     await auth.protect();
+  }
+  if (isApiKeyAccessible(req)) {
+    await auth.protect({ token: "api_key" });
   }
 });
 

@@ -1,24 +1,27 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
-export const dynamic = "force-dynamic";
-
 // Scope: ai:delete
 export async function DELETE(
   _request: Request,
-  context: { params: Promise<{ id: string }> },
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const { userId } = await auth();
+  const { isAuthenticated, subject, scopes } = await auth({
+    acceptsToken: "api_key",
+  });
 
-  if (!userId) {
+  if (!isAuthenticated) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const { id } = await context.params;
-
-  if (!id.trim()) {
-    return NextResponse.json({ error: "History ID is required" }, { status: 400 });
+  if (!scopes?.includes("ai:delete")) {
+    return NextResponse.json(
+      { error: "Insufficient permissions. Required scope: ai:delete" },
+      { status: 403 }
+    );
   }
 
-  return NextResponse.json({ deleted: true, id });
+  const { id } = await params;
+
+  return NextResponse.json({ deleted: true, id, user: subject });
 }
