@@ -1,6 +1,9 @@
+export const dynamic = "force-dynamic";
+
 import { auth } from "@clerk/nextjs/server";
 import OpenAI from "openai";
 import { NextResponse } from "next/server";
+import { SCOPES } from "@/lib/scopes";
 
 // Scope: ai:generate
 export async function POST(request: Request) {
@@ -12,9 +15,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  if (!scopes?.includes("ai:generate")) {
+  if (!scopes?.includes(SCOPES.AI_GENERATE)) {
     return NextResponse.json(
-      { error: "Insufficient permissions. Required scope: ai:generate" },
+      { error: `Insufficient permissions. Required scope: ${SCOPES.AI_GENERATE}` },
       { status: 403 }
     );
   }

@@ -179,7 +179,7 @@
                 "chat"
               ]
             },
-            "description": "Send a prompt to the dashboard chat (simulated response).\n\nUses session auth (not API keys). Pass a valid Clerk __session cookie.\n\nRequest body:\n- prompt (string, required)\n\nResponse:\n- result (string)"
+            "description": "Send a prompt to the dashboard chat (OpenAI GPT-4.1-mini).\n\nUses session auth (not API keys). Pass a valid Clerk __session cookie.\n\nRequest body:\n- prompt (string, required)\n\nResponse:\n- result (string)"
           },
           "response": []
         }

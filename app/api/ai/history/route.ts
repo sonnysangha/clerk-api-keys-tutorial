@@ -1,5 +1,8 @@
+export const dynamic = "force-dynamic";
+
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
+import { SCOPES } from "@/lib/scopes";
 
 // Scope: ai:read
 export async function GET() {
@@ -11,9 +14,9 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  if (!scopes?.includes("ai:read")) {
+  if (!scopes?.includes(SCOPES.AI_READ)) {
     return NextResponse.json(
-      { error: "Insufficient permissions. Required scope: ai:read" },
+      { error: `Insufficient permissions. Required scope: ${SCOPES.AI_READ}` },
       { status: 403 }
     );
   }
